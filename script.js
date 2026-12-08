@@ -1,3 +1,43 @@
+/* ==========================================================================
+   KONFIGURASI TAILWIND CSS
+   Diletakkan sebelum kode aplikasi agar konfigurasi tersedia saat halaman
+   dipindai oleh Tailwind CDN.
+   ========================================================================== */
+tailwind.config = {
+            theme: {
+                extend: {
+                    // Set Font Utama Seluruh Halaman ke Plus Jakarta Sans
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    // Palet Warna Kustom Primary (Tema Indigo/Kebiruan)
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    // Keyframe & Kelas Animasi Marquee Running Text
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+
+/* ==========================================================================
+   LOGIC JAVASCRIPT APLIKASI HMPS SI LEARNING HUB
+   ========================================================================== */
 // -------------------------------------------------------------------------
         // 9.1. DATASET MODUL COURSE (Ubah/Tambah Data Course Di Sini)
         // -------------------------------------------------------------------------
@@ -5,12 +45,12 @@
             {
                 id: 1,
                 title: "Dasar Pemrograman",
-                category: "basic",
+                category: "sebelum ngoding",
                 categoryLabel: "BASIC PROGRAMMING",
                 source: "WPU",
                 mentor: "Sandhika Galih",
                 level: "Pemula",
-                students: "Unlimited",
+                students: "",
                 videos: "13 Videos",
                 price: "Free",
                 rating: 4.9,
@@ -23,13 +63,14 @@
             {
                 id: 2,
                 title: "Mengenal Pemrograman",
-                category: "basic",
+                category: "sebelum ngoding",
                 categoryLabel: "BASIC PROGRAMMING",
+                source: "CODEPOLITAN",
                 mentor: "Sandhika Galih & Toni Hariyanto",
                 level: "Pemula",
-                students: "Unlimited",
+                students: "",
                 videos: "15 Videos",
-                price: "50K",
+                price: "Free",
                 rating: 4.8,
                 reviewsCount: 0,
                 image: "./assets/img/courses_data/mengenal_pemrograman.png",
@@ -40,13 +81,14 @@
             {
                 id: 3,
                 title: "Belajar Menggunakan Terminal atau CMD untuk Development",
-                category: "basic",
+                category: "sebelum ngoding",
                 categoryLabel: "BASIC PROGRAMMING",
+                source: "CODEPOLITAN",
                 mentor: "Ahmad Hakim",
                 level: "Pemula",
-                students: "Unlimited",
+                students: "",
                 videos: "10 Videos",
-                price: "Free",
+                price: "150K",
                 rating: 4.6,
                 reviewsCount: 340,
                 image: "./assets/img/courses_data/belajar_menggunakan_terminal.png",
@@ -57,11 +99,12 @@
             {
                 id: 4,
                 title: "Fullstack Web Development with Modern JS & Node",
-                category: "basic",
+                category: "sebelum ngoding",
                 categoryLabel: "BASIC PROGRAMMING",
+                source: "CODEPOLITAN",
                 mentor: "Ahmad Oriza",
                 level: "Pemula",
-                students: "Unlimited",
+                students: "",
                 videos: "14 Videos",
                 price: "Free",
                 rating: 4.9,
@@ -74,11 +117,12 @@
             {
                 id: 5,
                 title: "Belajar Git Lanjutan — Bersama Nusendra",
-                category: "basic",
+                category: "sebelum ngoding",
                 categoryLabel: "BASIC PROGRAMMING",
+                source: "CODEPOLITAN",
                 mentor: "Nusendra Hanggarawan",
                 level: "Pemula",
-                students: "Unlimited",
+                students: "",
                 videos: "14 Videos",
                 price: "Free",
                 rating: 4.8,
@@ -90,38 +134,76 @@
             },
             {
                 id: 6,
-                title: "UI Animation & Micro-Interactions in Figma",
-                category: "uiux",
-                categoryLabel: "UX/UI DESIGN",
-                mentor: "Fajar Nugraha (Div. Creative & Design)",
-                level: "Menengah",
-                students: "210+",
-                videos: "20 Videos",
-                price: "Free",
+                title: "Belajar Web Dasar",
+                category: "frontend",
+                categoryLabel: "Frontend & Web Development",
+                source: "WPU Course",
+                mentor: "Sandhika Galih",
+                level: "Pemula",
+                students: "",
+                videos: "100+ Videos",
+                price: "342K",
                 rating: 4.9,
-                reviewsCount: 195,
+                reviewsCount: 0,
                 image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
-                description: "Ciptakan pengalaman pengguna yang hidup dan memukau dengan teknik animasi antarmuka serta micro-interactions tingkat lanjut di Figma.",
-                syllabus: ["Smart Animate Principles", "Component State Management", "Micro-Interactions Design", "Interactive Prototype Handoff"],
-                linkUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                // description: "Ciptakan pengalaman pengguna yang hidup dan memukau dengan teknik animasi antarmuka serta micro-interactions tingkat lanjut di Figma.",
+                // syllabus: ["Smart Animate Principles", "Component State Management", "Micro-Interactions Design", "Interactive Prototype Handoff"],
+                linkUrl: "https://wpucourse.id/course/belajar-web-dasar"
             },
             {
                 id: 7,
-                title: "UI Animation & Micro-Interactions in Figma",
-                category: "uiux",
-                categoryLabel: "UX/UI DESIGN",
-                mentor: "Fajar Nugraha (Div. Creative & Design)",
-                level: "Menengah",
-                students: "210+",
+                title: "HTML dan CSS Dasar",
+                category: "frontend",
+                categoryLabel: "Frontend & Web Development",
+                source: "CODEPOLITAN",
+                mentor: "Galih Pratama",
+                level: "Pemula",
+                students: "",
                 videos: "20 Videos",
                 price: "Free",
-                rating: 4.9,
-                reviewsCount: 195,
+                rating: 4.8,
+                reviewsCount: 2848,
                 image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
-                description: "Ciptakan pengalaman pengguna yang hidup dan memukau dengan teknik animasi antarmuka serta micro-interactions tingkat lanjut di Figma.",
-                syllabus: ["Smart Animate Principles", "Component State Management", "Micro-Interactions Design", "Interactive Prototype Handoff"],
-                linkUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-            }
+                // description: "Ciptakan pengalaman pengguna yang hidup dan memukau dengan teknik animasi antarmuka serta micro-interactions tingkat lanjut di Figma.",
+                // syllabus: ["Smart Animate Principles", "Component State Management", "Micro-Interactions Design", "Interactive Prototype Handoff"],
+                linkUrl: "https://www.codepolitan.com/course/intro/basic-html-dan-css/"
+            },
+            {
+                id: 8,
+                title: "Basic Cybersecurity",
+                category: "cybersecurity",
+                categoryLabel: "Cyber Security",
+                source: "JagoanSiber",
+                mentor: "Mahrus Qusaeri",
+                level: "Pemula",
+                students: "0",
+                videos: "16 Videos",
+                price: "Free",
+                rating: 4.5,
+                reviewsCount: 0,
+                image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+                // description: "Ciptakan pengalaman pengguna yang hidup dan memukau dengan teknik animasi antarmuka serta micro-interactions tingkat lanjut di Figma.",
+                // syllabus: ["Smart Animate Principles", "Component State Management", "Micro-Interactions Design", "Interactive Prototype Handoff"],
+                linkUrl: "https://www.jagoansiber.com/programs/basic-cybersecurity/"
+            },
+            {
+                id: 9,
+                title: "Cyber Security Fundamental",
+                category: "cybersecurity",
+                categoryLabel: "Cyber Security",
+                source: "WPU Course",
+                mentor: "Doddy Ferdiansyah",
+                level: "Pemula",
+                students: "0",
+                videos: "142+ Videos",
+                price: "Free",
+                rating: 4.9,
+                reviewsCount: 0,
+                image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+                // description: "Ciptakan pengalaman pengguna yang hidup dan memukau dengan teknik animasi antarmuka serta micro-interactions tingkat lanjut di Figma.",
+                // syllabus: ["Smart Animate Principles", "Component State Management", "Micro-Interactions Design", "Interactive Prototype Handoff"],
+                linkUrl: "https://www.jagoansiber.com/programs/basic-cybersecurity/"
+            },
         ];
 
         // -------------------------------------------------------------------------
@@ -381,7 +463,7 @@ filtered.forEach(course => {
                                 <!-- Ukuran Medium: text-xs font-bold, ikon text-xs, & padding px-2.5 py-1 -->
                                 <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2.5 py-1 rounded-lg flex items-center gap-1.5 shrink-0 shadow-sm">
                                     <i class="fa-solid fa-building-columns text-xs"></i>
-                                    ${course.source || 'HMPS SI'}
+                                    ${course.source || 'SOURCE'}
                                 </span>
                             </div>
 
