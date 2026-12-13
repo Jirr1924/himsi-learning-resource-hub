@@ -8,70 +8,60 @@
     
     <!-- External CDN Resources: Tailwind CSS Engine, FontAwesome 6 Icons, & Google Font Plus Jakarta Sans -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="script.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
     
     <!-- Konfigurasi Kustom Tailwind CSS (Warna, Font, & Animasi Marquee) -->
-
+    <script src="./assets/js/tailwind.config.js"></script>
 
     <!-- Style CSS Kustom Tambahan (Scrollbar, Animasi Pop Badge, Sweeper, & Floating Badge Vector) -->
-
+    <link rel="stylesheet" href="./assets/css/style.css">
 
 </head>
 
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400 selection:text-slate-900 min-h-screen flex flex-col">
 
     <!-- ========================================================================= -->
-    <!-- ELEMEN 1: NAVBAR (NAVIGASI UTAMA & DROPDOWN CONTACT US)                     -->
-    <!-- Ubah background, tautan navigasi, atau opsi dropdown kontak di bagian ini  -->
+    <!-- ELEMEN 1: NAVBAR (FLOATING CAPSULE GLASS NAVBAR & DROPDOWN CONTACT US)    -->
     <!-- ========================================================================= -->
-    <nav id="mainNavbar" class="sticky top-0 z-50 w-full transition-all duration-300 ease-out bg-[#0d3b28]">
-        <div id="navbarContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-300">
-            <div id="navbarInner" class="flex items-center justify-between h-16 sm:h-20 transition-all duration-300 ease-out">
+    <nav id="mainNavbar" class="sticky top-0 z-50 w-full pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8 transition-all duration-300 ease-out">
+        <div id="navbarContainer" class="max-w-5xl mx-auto transition-all duration-300">
+            <div id="navbarInner" class="flex items-center justify-between p-1.5 sm:p-2 rounded-full bg-[#072116]/85 backdrop-blur-xl border border-white/15 shadow-[0_14px_38px_rgba(4,18,12,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 ease-out">
                 
-                <!-- Sub-Elemen 1.1: Logo & Nama Website -->
-                <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group">
-                    <!-- Icon Box Logo (Dapat diganti warna background atau icon-nya) -->
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-amber-400 flex items-center justify-center text-[#0d3b28] font-extrabold shadow-md group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                <!-- Sub-Elemen 1.1: Ikon Logo Lingkaran di Ujung Kiri -->
+                <a href="#home" onclick="setActiveNavLink('home')" aria-label="HMPS SI Learning Hub" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#0d3b28] flex items-center justify-center font-extrabold shadow-md ring-2 ring-amber-400/80 group-hover:scale-105 group-hover:bg-amber-300 transition-all">
+                        <i class="fa-solid fa-graduation-cap text-base sm:text-lg"></i>
                     </div>
-                    <div>
-                        <!-- Teks Brand/Judul Utama Navbar -->
-                        <span class="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-white block">HMPS SI Learning Hub</span>
-                    </div>
+                    <span class="md:hidden text-sm font-bold tracking-tight text-white pr-1">HMPS SI</span>
                 </a>
 
-                <!-- Sub-Elemen 1.2: Menu Navigasi Desktop (Tampilan Layar Sedang/Besar) -->
-                <div class="hidden md:flex items-center bg-white/95 backdrop-blur-md px-6 py-2 rounded-full text-[#0d3b28] font-semibold text-xs lg:text-sm shadow-md gap-3">
-                    <a href="#home" class="hover:text-amber-600 transition-colors">Beranda</a>
-                    <span class="text-slate-300 font-normal">/</span>
-                    <a href="#courses" class="hover:text-amber-600 transition-colors">Langsung Belajar</a>
-                    <span class="text-slate-300 font-normal">/</span>
-                    <a href="#partners" class="hover:text-amber-600 transition-colors">Langsung ke sumbernya</a>
-                    <span class="text-slate-300 font-normal">/</span>
-                    <a href="#about" class="hover:text-amber-600 transition-colors">Sedikit Tentang HMPS SI</a>
+                <!-- Sub-Elemen 1.2: Menu Navigasi Desktop (Clean Horizontal Links di Tengah) -->
+                <div id="desktopNavLinks" class="hidden md:flex items-center justify-center relative text-white/90 font-medium text-xs lg:text-sm gap-1.5 lg:gap-2 px-2">
+                    <!-- Indikator Kapsul Kuning Meluncur (Sliding Pill) -->
+                    <span id="navSlidingPill" aria-hidden="true" class="absolute top-0 bottom-0 left-0 rounded-full bg-amber-400 shadow-md transition-all duration-300 ease-out pointer-events-none"></span>
+
+                    <a href="#home" data-nav-target="home" onclick="setActiveNavLink('home', true)" class="nav-link-item relative z-10 px-4 py-2 rounded-full text-[#072116] font-bold transition-colors duration-300 whitespace-nowrap">Beranda</a>
+                    <a href="#courses" data-nav-target="courses" onclick="setActiveNavLink('courses', true)" class="nav-link-item relative z-10 px-4 py-2 rounded-full text-white/85 hover:text-amber-300 transition-colors duration-300 whitespace-nowrap">Langsung Belajar</a>
+                    <a href="#partners" data-nav-target="partners" onclick="setActiveNavLink('partners', true)" class="nav-link-item relative z-10 px-4 py-2 rounded-full text-white/85 hover:text-amber-300 transition-colors duration-300 whitespace-nowrap">Langsung ke sumbernya</a>
+                    <a href="#about" data-nav-target="about" onclick="setActiveNavLink('about', true)" class="nav-link-item relative z-10 px-4 py-2 rounded-full text-white/85 hover:text-amber-300 transition-colors duration-300 whitespace-nowrap">Tentang HMPS SI</a>
                 </div>
 
-                <!-- Sub-Elemen 1.3: Tombol Dropdown Contact Us & Kartu Saluran Komunikasi -->
-                <div id="contactDropdownWrapper" class="hidden md:flex items-center relative">
-                    <!-- Tombol Pemicu Dropdown Kontak -->
-                    <button onclick="toggleContactMenu()" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-[#0d3b28] bg-white hover:bg-amber-300 transition-all shadow-md flex items-center gap-2 relative z-50">
+                <!-- Sub-Elemen 1.3: Tombol Kapsul Kanan (Dropdown Hubungi Kami) -->
+                <div id="contactDropdownWrapper" class="hidden md:flex items-center relative shrink-0">
+                    <button onclick="toggleContactMenu()" class="px-5 lg:px-6 py-2.5 rounded-full text-xs lg:text-sm font-bold text-[#0d3b28] bg-white hover:bg-amber-300 transition-all shadow-md flex items-center gap-2 relative z-50">
                         <span>Hubungi Kami</span>
-                        <i id="contactChevron" class="fa-solid fa-chevron-up text-[10px] sm:text-xs transition-transform duration-300"></i>
+                        <i id="contactChevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
                     </button>
 
-                    <!-- Kartu Pop-up Dropdown (Muncul ketika tombol Contact Us diklik) -->
-                    <div id="contactCard" class="opacity-0 scale-90 -translate-y-4 pointer-events-none transition-all duration-300 ease-out origin-top-right absolute right-0 top-12 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-100 p-5 z-40">
-                        <div class="pb-3 mb-3 border-b border-slate-100">
+                    <!-- Kartu Pop-up Dropdown (Glass Card) -->
+                    <div id="contactCard" class="opacity-0 scale-90 -translate-y-4 pointer-events-none transition-all duration-300 ease-out origin-top-right absolute right-0 top-14 w-80 sm:w-96 bg-white/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-slate-200/80 p-5 z-40">
+                        <div class="pb-3 mb-3 border-b border-slate-200/70">
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">HUBUNGI & IKUTI KAMI</h4>
                             <p class="text-[11px] text-slate-500 font-medium mt-0.5">Pilih saluran komunikasi resmi HMPS SI</p>
                         </div>
 
-                        <!-- Daftar Link Sosial Media & Komunitas -->
                         <div class="space-y-2">
-                            <!-- Link 1: WhatsApp Group Chat -->
                             <a href="#" target="_blank" class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 transition-all group">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-2xl bg-[#12c06a] text-white flex items-center justify-center text-lg shadow-sm shrink-0">
@@ -85,7 +75,6 @@
                                 <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-slate-500 transition-all"></i>
                             </a>
 
-                            <!-- Link 2: Saluran Resmi WhatsApp -->
                             <a href="#" target="_blank" class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 transition-all group">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-2xl bg-[#12c06a] text-white flex items-center justify-center text-lg shadow-sm shrink-0">
@@ -99,7 +88,6 @@
                                 <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-slate-500 transition-all"></i>
                             </a>
 
-                            <!-- Link 3: Instagram Resmi -->
                             <a href="#" target="_blank" class="flex items-center justify-between p-3 rounded-2xl bg-pink-50/60 hover:bg-pink-100/60 transition-all group border border-pink-100/60">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">
@@ -117,56 +105,52 @@
                 </div>
 
                 <!-- Sub-Elemen 1.4: Tombol Hamburger Menu Mobile -->
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-800/50 focus:outline-none">
-                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+                <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden w-10 h-10 rounded-full text-[#0d3b28] bg-white hover:bg-amber-300 flex items-center justify-center focus:outline-none transition-all shadow-sm">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
                 </button>
             </div>
-        </div>
 
-        <!-- Sub-Elemen 1.5: Container Menu Navigasi Mobile (Tampil saat Hamburger diklik) -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-emerald-800/80 bg-[#08291c] px-4 pt-3 pb-6 space-y-3 text-white">
-            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-800/50">Home</a>
-            <a href="#courses" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-800/50">Courses</a>
-            <a href="#partners" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-800/50">Para Ahli</a>
-            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-800/50">About</a>
-            <div class="pt-2 flex flex-col gap-2 border-t border-emerald-800/60">
-                <p class="text-[11px] font-extrabold text-emerald-400 px-3 pt-1 uppercase tracking-wider">Contact Us</p>
-                <a href="#" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-emerald-800/50">
-                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> Saluran WhatsApp HMPS SI
-                </a>
-                <a href="#" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-emerald-800/50">
-                    <i class="fa-solid fa-users text-emerald-400 text-sm"></i> Group Chat WhatsApp HMPS SI
-                </a>
-                <a href="#" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-emerald-800/50">
-                    <i class="fa-brands fa-instagram text-pink-400 text-sm"></i> Instagram HMPS SI
-                </a>
+            <!-- Sub-Elemen 1.5: Container Menu Navigasi Mobile (Floating Glass Drawer) -->
+            <div id="mobileMenu" class="hidden md:hidden mt-2 rounded-3xl border border-white/15 bg-[#072116]/90 backdrop-blur-2xl px-4 pt-3 pb-5 space-y-1.5 text-white shadow-2xl">
+                <a href="#home" data-nav-target="home" onclick="setActiveNavLink('home', true); toggleMobileMenu()" class="mobile-nav-link-item block px-4 py-2.5 rounded-full text-sm font-bold bg-amber-400 text-[#072116] shadow-sm transition-all">Beranda</a>
+                <a href="#courses" data-nav-target="courses" onclick="setActiveNavLink('courses', true); toggleMobileMenu()" class="mobile-nav-link-item block px-4 py-2.5 rounded-full text-sm font-semibold text-white/90 hover:bg-white/10 transition-all">Langsung Belajar</a>
+                <a href="#partners" data-nav-target="partners" onclick="setActiveNavLink('partners', true); toggleMobileMenu()" class="mobile-nav-link-item block px-4 py-2.5 rounded-full text-sm font-semibold text-white/90 hover:bg-white/10 transition-all">Langsung ke sumbernya</a>
+                <a href="#about" data-nav-target="about" onclick="setActiveNavLink('about', true); toggleMobileMenu()" class="mobile-nav-link-item block px-4 py-2.5 rounded-full text-sm font-semibold text-white/90 hover:bg-white/10 transition-all">Tentang HMPS SI</a>
+                <div class="pt-2 flex flex-col gap-1.5 border-t border-white/15">
+                    <p class="text-[11px] font-extrabold text-amber-400 px-3 pt-1 uppercase tracking-wider">Hubungi Kami</p>
+                    <a href="#" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-white/10">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> Saluran WhatsApp HMPS SI
+                    </a>
+                    <a href="#" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-white/10">
+                        <i class="fa-solid fa-users text-emerald-400 text-sm"></i> Group Chat WhatsApp HMPS SI
+                    </a>
+                    <a href="#" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-white/10">
+                        <i class="fa-brands fa-instagram text-pink-400 text-sm"></i> Instagram HMPS SI
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- ========================================================================= -->
     <!-- ELEMEN 2: HERO SECTION (JUDUL UTAMA, TYPING EFFECT & LENCANA MELAYANG)      -->
-    <!-- Tempat mengubah judul besar, deskripsi awal, animasi teks, & gambar hero  -->
     <!-- ========================================================================= -->
-    <section id="home" class="relative z-10 bg-[#0d3b28] text-white py-12 sm:py-16 lg:py-24">
+    <section id="home" class="relative z-10 bg-[#0d3b28] text-white -mt-20 sm:-mt-24 pt-28 sm:pt-36 pb-12 sm:pb-16 lg:pb-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 
                 <!-- Sub-Elemen 2.1: Kolom Kiri (Judul, Sub-deskripsi, Typing Bar, CTA Button) -->
                 <div class="lg:col-span-7 space-y-5 sm:space-y-7 text-left">
-                    <!-- Judul Utama Hero -->
                     <h1 class="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.15]">
                         HIMSI <br class="hidden sm:inline">
-                        <!-- Sistem Informasi <br class="hidden sm:inline"> -->
                         <span class="text-amber-400 sm:text-white">Learning Hub</span>
                     </h1>
 
-                    <!-- Deskripsi Ringkas Platform -->
                     <p class="text-emerald-100/90 text-xs sm:text-base lg:text-lg max-w-xl leading-relaxed font-normal">
                         HMPS SI Learning Hub merupakan pusat referensi sumber belajar yang membantu mahasiswa Sistem Informasi menemukan berbagai materi pembelajaran di bidang teknologi dan pemrograman. Materi dikurasi dari berbagai platform pembelajaran dan kanal YouTube, baik yang menyediakan akses gratis maupun berbayar, sehingga mahasiswa dapat memilih sumber belajar sesuai kebutuhan dan preferensi masing-masing.
                     </p>
 
-                    <!-- Bar Typing Effect Tech Stack (Dikelola oleh JavaScript) -->
+                    <!-- Bar Typing Effect Tech Stack -->
                     <div class="max-w-md relative select-none pointer-events-none">
                         <div class="flex items-center bg-white/95 backdrop-blur-md rounded-full p-1 sm:p-1.5 pl-4 sm:pl-6 shadow-xl border border-white/20">
                             <div class="flex items-center gap-2 w-full py-1.5 sm:py-2.5 text-slate-700 text-xs sm:text-sm font-medium overflow-hidden">
@@ -192,7 +176,6 @@
 
                 <!-- Sub-Elemen 2.2: Kolom Kanan (Gambar Hero Visual & Floating SVG Badges) -->
                 <div class="lg:col-span-5 relative flex justify-center items-center my-6 lg:my-0 py-6 sm:py-8">
-                    <!-- Frame Gambar Lingkaran Hero -->
                     <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-emerald-800/50 shadow-2xl bg-emerald-900/50 shrink-0">
                         <img 
                             src="./assets/img/hero-img/Gemini_Generated_Image_88hmf488hmf488hm.jpg" 
@@ -201,7 +184,7 @@
                         >
                     </div>
 
-                    <!-- Floating Badge 1: Statistik Certified Instructors (Pojok Kiri Atas) -->
+                    <!-- Floating Badge 1 -->
                     <div class="absolute top-0 left-0 sm:-left-2 bg-white text-slate-800 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full shadow-2xl flex items-center gap-2 sm:gap-3 border border-slate-100/80 backdrop-blur-sm animate-pop-badge badge-delay-1 scale-90 sm:scale-100 z-20">
                         <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0 shadow-inner border border-amber-200/60 p-1">
                             <svg class="w-full h-full animate-cap-float" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -217,11 +200,10 @@
                         </div>
                         <div class="pr-1">
                             <p class="text-xs sm:text-sm font-extrabold text-slate-900 leading-none">Belajar sekarang</p>
-                            <p class="text-[9px] sm:text-[11px] text-slate-500 font-medium mt-0.5 whitespace-nowrap"></p>
                         </div>
                     </div>
 
-                    <!-- Floating Badge 2: Statistik Jumlah Courses (Pojok Kiri Bawah) -->
+                    <!-- Floating Badge 2 -->
                     <div class="absolute bottom-0 left-0 sm:-left-2 bg-white text-slate-800 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full shadow-2xl flex items-center gap-2 sm:gap-3 border border-slate-100/80 backdrop-blur-sm animate-pop-badge badge-delay-2 scale-90 sm:scale-100 z-20">
                         <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 flex items-center justify-center shrink-0 shadow-inner border border-emerald-200/60 p-1">
                             <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -234,11 +216,10 @@
                         </div>
                         <div class="pr-1">
                             <p class="text-xs sm:text-sm font-extrabold text-slate-900 leading-none">Sumber Pelajaran<br> Terpercaya</p>
-                            <p class="text-[9px] sm:text-[11px] text-slate-500 font-medium mt-0.5 whitespace-nowrap"></p>
                         </div>
                     </div>
 
-                    <!-- Floating Badge 3: Statistik Global Students (Pojok Kanan Bawah) -->
+                    <!-- Floating Badge 3 -->
                     <div class="absolute bottom-4 right-0 sm:-right-2 bg-white text-slate-800 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full shadow-2xl flex items-center gap-2 sm:gap-3 border border-slate-100/80 backdrop-blur-sm animate-pop-badge badge-delay-3 scale-90 sm:scale-100 z-20">
                         <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-2xl bg-sky-50 flex items-center justify-center shrink-0 shadow-inner border border-sky-200/60 p-1">
                             <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -253,7 +234,6 @@
                         </div>
                         <div class="pr-1">
                             <p class="text-xs sm:text-sm font-extrabold text-slate-900 leading-none">Yuk Mulai</p>
-                            <p class="text-[9px] sm:text-[11px] text-slate-500 font-medium mt-0.5 whitespace-nowrap"></p>
                         </div>
                     </div>
                 </div>
@@ -399,8 +379,51 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- ELEMEN BARU: SECTION ROADMAP BELAJAR                                      -->
+    <!-- ========================================================================= -->
+    <section id="roadmap-belajar" aria-label="Roadmap Belajar" class="relative z-10 py-16 sm:py-20 bg-[#fbf9f5] border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight">
+                    Roadmap <span class="text-[#0d3b28]">Belajar</span>
+                </h2>
+            </div>
+
+            <!-- Grid 4 Card Rasio 1:1 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-6xl mx-auto">
+                <!-- Card 1: Roadmap Belajar Backend -->
+                <button type="button" onclick="openRoadmapModal('backend')" class="aspect-square w-full bg-white rounded-3xl p-6 border-2 border-slate-200/80 hover:border-[#0d3b28] shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center text-center group cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#0d3b28]/20">
+                    <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 group-hover:text-[#0d3b28] transition-colors leading-snug">
+                        Roadmap Belajar Backend
+                    </span>
+                </button>
+
+                <!-- Card 2: Roadmap Belajar Frontend -->
+                <button type="button" onclick="openRoadmapModal('frontend')" class="aspect-square w-full bg-white rounded-3xl p-6 border-2 border-slate-200/80 hover:border-[#0d3b28] shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center text-center group cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#0d3b28]/20">
+                    <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 group-hover:text-[#0d3b28] transition-colors leading-snug">
+                        Roadmap Belajar Frontend
+                    </span>
+                </button>
+
+                <!-- Card 3: Roadmap Belajar UI UX Design -->
+                <button type="button" onclick="openRoadmapModal('uiux')" class="aspect-square w-full bg-white rounded-3xl p-6 border-2 border-slate-200/80 hover:border-[#0d3b28] shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center text-center group cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#0d3b28]/20">
+                    <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 group-hover:text-[#0d3b28] transition-colors leading-snug">
+                        Roadmap Belajar UI UX Design
+                    </span>
+                </button>
+
+                <!-- Card 4: Roadmap Belajar Cyber Security -->
+                <button type="button" onclick="openRoadmapModal('cybersecurity')" class="aspect-square w-full bg-white rounded-3xl p-6 border-2 border-slate-200/80 hover:border-[#0d3b28] shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center text-center group cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#0d3b28]/20">
+                    <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 group-hover:text-[#0d3b28] transition-colors leading-snug">
+                        Roadmap Belajar Cyber Security
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- ELEMEN 3: RUNNING MARQUEE BANNER (SLIDER TULISAN/TOPIK BERJALAN)           -->
-    <!-- Tambah/hapus item topik teknologi yang berjalan terus menerus secara horisontal -->
     <!-- ========================================================================= -->
     <section class="relative z-20 py-4 sm:py-5 border-y border-slate-200/80 bg-white/95 backdrop-blur-sm overflow-hidden shrink-0 shadow-sm">
         <div class="flex whitespace-nowrap animate-marquee">
@@ -414,7 +437,7 @@
                 <span class="flex items-center gap-2"><i class="fa-brands fa-react text-cyan-500 text-base sm:text-lg"></i> React & Frontend</span>
                 <span class="flex items-center gap-2"><i class="fa-brands fa-laravel text-red-600 text-base sm:text-lg"></i> Laravel Framework</span>
             </div>
-            <!-- Set 2 Marquee Text (Duplikasi untuk Efek Infinite Loop Sempurna) -->
+            <!-- Set 2 Marquee Text -->
             <div class="flex items-center gap-8 sm:gap-12 text-slate-500 font-semibold text-xs sm:text-sm uppercase tracking-wider mx-4 sm:mx-6">
                 <span class="flex items-center gap-2"><i class="fa-brands fa-html5 text-orange-500 text-base sm:text-lg"></i> Web Development</span>
                 <span class="flex items-center gap-2"><i class="fa-brands fa-python text-blue-500 text-base sm:text-lg"></i> Data Science</span>
@@ -429,25 +452,23 @@
 
     <!-- ========================================================================= -->
     <!-- ELEMEN 4: SECTION COURSES & FILTER KATEGORI                                -->
-    <!-- Tempat menampilkan kartu-kartu materi pembelajaran berbasis JavaScript    -->
     <!-- ========================================================================= -->
     <section id="courses" class="relative z-10 py-16 sm:py-20 lg:py-28 bg-[#fbf9f5] border-b border-slate-200/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             
-            <!-- Sub-Elemen 4.1: Judul Section & Tombol Filter Kategori -->
             <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
                 <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight">
                     Langsung Belajar<br>
                     <span class="text-[#0d3b28]">dari Sumber Terpercaya</span>
                 </h2>
                 
-                <!-- Container Tombol Filter (Fungsi dikontrol oleh filterCategory() di JS) -->
                 <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 mt-6 sm:mt-8" id="categoryContainer">
                     <button onclick="filterCategory('all')" class="category-btn active px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#0d3b28] text-white shadow-md">
                         SEMUA
                     </button>
                     <button onclick="filterCategory('sebelum ngoding')" class="category-btn px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/50">
                         Sebelum Ngoding
+                    </button>
                     <button onclick="filterCategory('frontend')" class="category-btn px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/50">
                         Frontend
                     </button>
@@ -469,12 +490,9 @@
                 </div>
             </div>
 
-            <!-- Sub-Elemen 4.2: Grid Tempat Kartu Course Di-render Secara Dinamis -->
             <div id="courseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto w-full">
-                <!-- Konten dipopulasi secara otomatis dari array `coursesData` dalam tag <script> -->
             </div>
 
-            <!-- Sub-Elemen 4.3: Tampilan Kosong (Jika Tidak Ada Course Sesuai Filter) -->
             <div id="emptyState" class="hidden text-center py-12">
                 <p class="text-slate-500 font-medium text-sm">Tidak ada course ditemukan untuk kategori ini.</p>
             </div>
@@ -484,12 +502,10 @@
 
     <!-- ========================================================================= -->
     <!-- ELEMEN 5: SECTION PARTNERS (REKOMENDASI EXPERT YOUTUBE & PLATFORM)          -->
-    <!-- Menampilkan profil edukator & platform pembelajaran eksternal             -->
     <!-- ========================================================================= -->
     <section id="partners" class="relative z-10 py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             
-            <!-- Sub-Elemen 5.1: Header & Deskripsi Section Partners -->
             <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight">
                     Rekomendasi Expert & <br class="hidden sm:inline">
@@ -500,9 +516,7 @@
                 </p>
             </div>
 
-            <!-- Sub-Elemen 5.2: Grid Kartu Profil Expert/Platform (Di-render dari JS array partnersData) -->
             <div id="partnersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 xl:max-w-6xl 2xl:max-w-7xl mx-auto gap-5 lg:gap-6 justify-center items-stretch">
-                <!-- Dipopulasi secara dinamis via fungsi renderPartners() -->
             </div>
 
         </div>
@@ -510,12 +524,10 @@
 
     <!-- ========================================================================= -->
     <!-- ELEMEN 6: SECTION ABOUT US (INTERACTIVE STEPPER TIMELINE)                  -->
-    <!-- Menjelaskan tentang HMPS SI dengan visual galeri & alur langkah (stepper)  -->
     <!-- ========================================================================= -->
     <section id="about" class="relative z-10 py-16 sm:py-20 lg:py-28 bg-[#fbf9f5] text-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             
-            <!-- Sub-Elemen 6.1: Header About Us -->
             <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
                 <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
                     Wadah Pengembangan Talenta &<br>
@@ -525,16 +537,13 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center max-w-6xl mx-auto w-full">
                 
-                <!-- Sub-Elemen 6.2: Preview Gambar Interaktif dengan Tombol Navigasi Slide -->
                 <div class="lg:col-span-6">
                     <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-100 bg-slate-900 group aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3]">
-                        <!-- Garis Efek Cahaya Cahaya Sweeper (Aktif saat mengganti step) -->
                         <div id="aboutStepSweepLine" class="absolute top-0 bottom-0 pointer-events-none z-30 opacity-0 flex items-center justify-center">
                             <div class="w-1.5 h-full bg-gradient-to-b from-amber-300 via-emerald-400 to-amber-300 shadow-[0_0_20px_6px_rgba(16,185,129,0.85)]"></div>
                             <div class="absolute inset-y-0 w-32 bg-gradient-to-r from-emerald-500/30 via-amber-300/40 to-transparent blur-md"></div>
                         </div>
 
-                        <!-- Element Gambar Dinamis -->
                         <img 
                             id="aboutStepImage" 
                             src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" 
@@ -542,7 +551,6 @@
                             class="w-full h-full object-cover transition-all duration-500"
                         >
 
-                        <!-- Tombol Panah Kiri (Prev Step) -->
                         <button 
                             onclick="prevAboutStep()" 
                             aria-label="Previous step"
@@ -551,7 +559,6 @@
                             <i class="fa-solid fa-chevron-left text-xs"></i>
                         </button>
 
-                        <!-- Tombol Panah Kanan (Next Step) -->
                         <button 
                             onclick="nextAboutStep()" 
                             aria-label="Next step"
@@ -560,23 +567,19 @@
                             <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>
 
-                        <!-- Caption Teks pada Gambar -->
                         <div class="absolute bottom-3 sm:bottom-4 left-3 sm:left-6 max-w-[75%] z-20">
                             <span id="aboutStepCaption" class="inline-block text-[10px] sm:text-xs font-semibold text-white bg-black/60 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg shadow-sm">
                                 HMPS SI: Rumah Kolaborasi & Pengembangan Potensi Mahasiswa
                             </span>
                         </div>
 
-                        <!-- Indikator Titik (Dots) Slide -->
                         <div id="aboutStepDots" class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full z-20">
                         </div>
                     </div>
                 </div>
 
-                <!-- Sub-Elemen 6.3: Daftar Langkah Vertikal (Timeline Stepper) -->
                 <div class="lg:col-span-6 pl-0 lg:pl-4">
                     <div id="aboutStepsContainer" class="relative space-y-6 sm:space-y-8 min-h-[300px]">
-                        <!-- Konten stepper di-render oleh fungsi renderAboutStep() -->
                     </div>
                 </div>
 
@@ -587,12 +590,10 @@
 
     <!-- ========================================================================= -->
     <!-- ELEMEN 7: FOOTER (BAGIAN BAWAH FOOTER, NAVIGASI & MEDSOS)                 -->
-    <!-- Ubah hak cipta, deskripsi footer, atau tautan sosial media di sini        -->
     <!-- ========================================================================= -->
     <footer class="bg-[#0a2e1e] text-emerald-100/80 border-t border-emerald-900/60 mt-auto shrink-0">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8 sm:mb-10">
-                <!-- Kolom 1: Branding Singkat Footer -->
                 <div class="sm:col-span-2">
                     <div class="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
                         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-400 text-[#0d3b28] flex items-center justify-center font-bold text-sm sm:text-base shadow-sm">
@@ -605,7 +606,6 @@
                     </p>
                 </div>
 
-                <!-- Kolom 2: Navigasi Cepat Footer -->
                 <div>
                     <h4 class="text-white font-semibold text-xs sm:text-sm mb-3 sm:mb-4 tracking-wide uppercase text-emerald-400">Navigasi</h4>
                     <ul class="space-y-2 text-xs sm:text-sm">
@@ -616,7 +616,6 @@
                     </ul>
                 </div>
 
-                <!-- Kolom 3: Ikon Sosial Media -->
                 <div>
                     <h4 class="text-white font-semibold text-xs sm:text-sm mb-3 sm:mb-4 tracking-wide uppercase text-emerald-400">Sosial Media</h4>
                     <div class="flex gap-2.5 sm:gap-3 text-base sm:text-lg">
@@ -627,7 +626,6 @@
                 </div>
             </div>
 
-            <!-- Teks Hak Cipta Bottom Footer -->
             <div class="pt-6 sm:pt-8 border-t border-emerald-900/50 text-center text-[11px] sm:text-xs text-emerald-200/60">
                 <p>&copy; 2026 HMPS Sistem Informasi. All rights reserved.</p>
             </div>
@@ -636,26 +634,50 @@
 
     <!-- ========================================================================= -->
     <!-- ELEMEN 8: MODAL POPUP (KONFIRMASI MEMBUKA COURSE)                         -->
-    <!-- Jendela konfirmasi saat pengguna mengklik salah satu kartu course         -->
     <!-- ========================================================================= -->
     <div id="courseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl transition-transform duration-300 border border-slate-100">
-            <!-- Tombol Close Modal (Silang) -->
             <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center transition-colors z-10">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <!-- Tempat Konten Modal Dipopulasi oleh JavaScript -->
             <div id="modalContent">
-                <!-- Dynamic Content via openModal() -->
             </div>
         </div>
     </div>
 
     <!-- ========================================================================= -->
-    <!-- ELEMEN 9: LOGIC JAVASCRIPT UTAMA                                          -->
-    <!-- Berisi database data, kontrol manipulasi DOM, filter, & interaktivitas   -->
+    <!-- ELEMEN 8B: MODAL POPUP ROADMAP BELAJAR (DARK TIMELINE CARD)               -->
     <!-- ========================================================================= -->
+    <div id="roadmapModal" onclick="if(event.target === this) closeRoadmapModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+        <div id="roadmapModalCard" class="relative w-full max-w-lg sm:max-w-2xl max-h-[88vh] my-auto rounded-[28px] bg-[#0b0e0d] text-white border border-white/10 shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col p-5 sm:p-7" style="background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 36px 36px;">
+            <!-- Dekorasi Titik Sudut Kanan Atas & Kiri Bawah -->
+            <div class="pointer-events-none absolute top-4 right-5 grid grid-cols-5 gap-1.5 opacity-20">
+                <span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span>
+                <span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span>
+                <span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span>
+                <span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span>
+            </div>
+            <div class="pointer-events-none absolute bottom-4 left-5 grid grid-cols-5 gap-1.5 opacity-20">
+                <span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span>
+                <span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span>
+                <span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span><span class="w-1 h-1 rounded-full bg-white"></span>
+            </div>
 
+            <!-- Tombol Tutup Modal -->
+            <button type="button" onclick="closeRoadmapModal()" aria-label="Tutup Roadmap" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors z-20">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <!-- Konten Dinamis Roadmap (Bisa di-scroll di dalam card jika layar kecil) -->
+            <div id="roadmapModalContent" class="relative z-10 overflow-y-auto custom-scrollbar pr-1"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ELEMEN 9: LOGIC JAVASCRIPT UTAMA                                          -->
+    <!-- ========================================================================= -->
+    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/app.js"></script>
 </body>
 </html>

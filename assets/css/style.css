@@ -1,0 +1,192 @@
+/* CSS Kustom: Mengatur Tampilan Batang Penggulung (Scrollbar) */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Animasi Loop Membesar/Mengecil (Pop Scale) untuk Lencana statistik di Hero Section */
+@keyframes popScaleLoop {
+    0% { transform: scale(0.2); opacity: 0; }
+    12% { transform: scale(1.04); opacity: 1; }
+    18% { transform: scale(1); opacity: 1; }
+    82% { transform: scale(1); opacity: 1; }
+    92% { transform: scale(0.2); opacity: 0; }
+    100% { transform: scale(0.2); opacity: 0; }
+}
+
+/* Kelas Utility untuk Menerapkan Animasi Pop Scale */
+.animate-pop-badge {
+    animation: popScaleLoop 5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    transform-origin: center;
+}
+
+/* Stagger Delay untuk Animasi Lencana Hero secara Bergantian */
+.badge-delay-1 { animation-delay: 0s; }
+.badge-delay-2 { animation-delay: 0.25s; }
+.badge-delay-3 { animation-delay: 0.5s; }
+
+/* Animasi Efek Sapuan Garis Cahaya (Sweep Light) Pada Gambar Stepper About Us */
+@keyframes sweepLeftToRight {
+    0% { left: -25%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: 125%; opacity: 0; }
+}
+
+@keyframes sweepRightToLeft {
+    0% { left: 125%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: -25%; opacity: 0; }
+}
+
+.animate-sweep-ltr {
+    animation: sweepLeftToRight 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-sweep-rtl {
+    animation: sweepRightToLeft 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Animasi Vektor SVG Khusus (Ayunan Tali Toga, Floating Topi, Layer Stack, & Orbit Globe) */
+@keyframes tasselSwing {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(20deg); }
+}
+@keyframes capFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(-2deg); }
+}
+.animate-tassel {
+    animation: tasselSwing 1.8s ease-in-out infinite;
+    transform-origin: 32px 26px;
+}
+.animate-cap-float {
+    animation: capFloat 3s ease-in-out infinite;
+}
+
+@keyframes layerSlideTop {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3.5px); }
+}
+@keyframes layerSlideMid {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-1.5px); }
+}
+.animate-layer-top { animation: layerSlideTop 2.2s ease-in-out infinite; }
+.animate-layer-mid { animation: layerSlideMid 2.2s ease-in-out infinite 0.25s; }
+
+@keyframes globeOrbit {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.animate-globe-orbit {
+    animation: globeOrbit 7s linear infinite;
+    transform-origin: 32px 32px;
+}
+
+/* ===================================================================== */
+/* GLOBAL BUTTON MICRO-INTERACTION (TACTILE PRESS + GLOSSY EDGE GLOW)    */
+/* ===================================================================== */
+button,
+[role="button"],
+a.rounded-full,
+a.rounded-xl,
+a.rounded-2xl,
+a.rounded-3xl,
+.nav-link-item,
+.mobile-nav-link-item,
+.category-btn {
+    position: relative;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.22s ease,
+                border-color 0.22s ease,
+                color 0.22s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Pertahankan posisi absolute untuk tombol panah pada gambar About Us */
+#about button.absolute {
+    position: absolute;
+}
+
+/* Bingkai Kilau Glossy di Sekitar Pinggiran Tombol */
+button::after,
+[role="button"]::after,
+a.rounded-full::after,
+a.rounded-xl::after,
+a.rounded-2xl::after,
+a.rounded-3xl::after,
+.nav-link-item::after,
+.mobile-nav-link-item::after,
+.category-btn::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(251, 191, 36, 0.65) 30%,
+        rgba(255, 255, 255, 0.12) 55%,
+        rgba(16, 185, 129, 0.6) 80%,
+        rgba(255, 255, 255, 0.85) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+/* Kilau tepi halus saat hover */
+button:hover::after,
+[role="button"]:hover::after,
+a.rounded-full:hover::after,
+a.rounded-xl:hover::after,
+a.rounded-2xl:hover::after,
+a.rounded-3xl:hover::after,
+.nav-link-item:hover::after,
+.mobile-nav-link-item:hover::after,
+.category-btn:hover::after {
+    opacity: 0.7;
+}
+
+/* Efek Sedikit Mengecil + Glossy Rim & Glow di Sekitar Tombol Saat Ditekan */
+button:active,
+[role="button"]:active,
+a.rounded-full:active,
+a.rounded-xl:active,
+a.rounded-2xl:active,
+a.rounded-3xl:active,
+.nav-link-item:active,
+.mobile-nav-link-item:active,
+.category-btn:active {
+    transform: scale(0.95) !important;
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.55),
+        0 0 14px 2px rgba(251, 191, 36, 0.45),
+        0 0 22px 4px rgba(16, 185, 129, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65) !important;
+}
+
+button:active::after,
+[role="button"]:active::after,
+a.rounded-full:active::after,
+a.rounded-xl:active::after,
+a.rounded-2xl:active::after,
+a.rounded-3xl:active::after,
+.nav-link-item:active::after,
+.mobile-nav-link-item:active::after,
+.category-btn:active::after {
+    opacity: 1;
+}
